@@ -194,6 +194,199 @@ for (const [code, [title, generate]] of Object.entries(ogeMathBank)) {
 }
 
 
+const supplementaryBank = {
+  decimal: ["Действия с десятичными дробями", n => [`Вычисли ${n},25 + 2,5.`, `${n + 2},75`, "Записываем 2,5 как 2,50 и складываем числа по разрядам."]],
+  fraction: ["Доля от числа", n => [`Найди 3/5 от числа ${5 * n}.`, 3 * n, `Делим число на 5 и умножаем на 3: ${n} × 3 = ${3 * n}.`]],
+  circle: ["Длина окружности", n => [`Радиус окружности равен ${n} см. Чему равна её длина, делённая на π?`, `${2 * n} см`, `Длина окружности равна 2πr. Делим на π и получаем 2 × ${n} = ${2 * n} см.`]],
+  particles: ["Атомы в молекулах", n => [`На модели показано ${n} молекул воды. В каждой молекуле H₂O два атома водорода и один атом кислорода. Сколько всего атомов водорода?`, 2 * n, `Умножаем число молекул на два: ${n} × 2 = ${2 * n}.`]],
+  segment: ["Длина отрезка", n => [`Точка C лежит между A и B. AB = ${n + 7} см, AC = 7 см. Найди CB.`, `${n} см`, `CB = AB − AC = ${n + 7} − 7 = ${n} см.`]],
+  symmetry: ["Осевая симметрия", n => [`Отрази точку (${n}; −3) относительно оси Oy.`, `(−${n}; −3)`, "При отражении относительно Oy абсцисса меняет знак, ордината сохраняется."]],
+  box: ["Объём прямоугольного параллелепипеда", n => [`Рёбра прямоугольного параллелепипеда из одной вершины равны ${n}, 3 и 4 см. Найди объём.`, `${12 * n} см³`, `Умножаем три измерения: ${n} × 3 × 4 = ${12 * n} см³.`]],
+  cylinder: ["Объём цилиндра", n => [`Радиус основания цилиндра равен 3 см, высота равна ${n} см. Найди V/π в см³.`, 9 * n, `V = πr²h = ${9 * n}π см³. Делим на π.`]],
+  log: ["Логарифмическое уравнение", n => [`Реши log₂(x − ${n}) = 3.`, n + 8, `Аргумент равен 2³ = 8. Значит, x = ${n + 8}. Аргумент положителен.`]],
+  trig: ["Значения тригонометрических функций", n => [`Вычисли ${2 * n} · sin 30° + 2 · cos 60°.`, n + 1, `Оба значения равны 1/2. Получаем ${n} + 1 = ${n + 1}.`]],
+  param: ["Линейное уравнение с параметром", n => [`При каком a уравнение (a − ${n})x = 0 имеет бесконечно много решений?`, n, `Уравнение верно для любого x, когда коэффициент равен нулю: a − ${n} = 0.`]],
+  derivative: ["Производная в точке", n => [`Найди f′(2), если f(x) = ${n}x² − 3x.`, 4 * n - 3, `f′(x) = ${2 * n}x − 3. При x = 2 получаем ${4 * n - 3}.`]],
+  integral: ["Определённый интеграл", n => [`Вычисли интеграл функции f(x) = ${n}x от 0 до 2.`, 2 * n, `Первообразная равна ${n}x²/2. Подставляем пределы: ${n} × 4/2 − 0 = ${2 * n}.`]],
+  parabola: ["Вершина параболы", n => [`Найди точку минимума функции y = (x − ${n})² + 3.`, n, `Квадрат неотрицателен и равен нулю при x = ${n}. В этой точке функция принимает минимум.`]],
+  digit: ["Системы счисления", n => [`Переведи число ${n + 10} из десятичной системы в двоичную.`, (n + 10).toString(2), `Делим ${n + 10} на 2 с остатком до нулевого частного и читаем остатки в обратном порядке: ${(n + 10).toString(2)}.`]],
+  bits: ["Информационный объём", n => [`В сообщении ${n} символов, на каждый отведено 16 бит. Сколько байтов занимает сообщение?`, 2 * n, `На символ приходится 16 ÷ 8 = 2 байта. Всего ${n} × 2 = ${2 * n} байт.`]],
+  image: ["Объём растрового изображения", n => [`Изображение имеет размер ${8 * n} × 20 пикселей и 16 цветов. Сколько байтов занимает массив пикселей без сжатия и служебных данных?`, 80 * n, `16 цветов кодируются 4 битами. Объём равен ${8 * n} × 20 × 4 ÷ 8 = ${80 * n} байт.`]],
+  file: ["Пути к файлам", n => [`Из папки Урок${n}/Фото нужно перейти на уровень выше, затем открыть файл План.txt. Запиши относительный путь с разделителем /.`, "../План.txt", "Две точки означают родительскую папку. После / указываем имя файла."]],
+  network: ["Скорость передачи данных", n => [`За ${n} с канал передал ${32 * n} кбит. Какова средняя скорость в кбит/с?`, 32, `Делим объём данных на время: ${32 * n} ÷ ${n} = 32 кбит/с.`]],
+  logic: ["Логическое условие", n => [`Сколько целых x удовлетворяют условию (x ≥ ${n}) И (x < ${n + 4})?`, 4, `Оба условия выполняются для чисел от ${n} до ${n + 3} включительно. Таких чисел четыре.`]],
+  loop: ["Цикл и накопление суммы", n => [`Переменная s сначала равна ${n}. Цикл выполняет команды s = s + i для i = 1, 2, 3, 4. Чему равно s после цикла?`, n + 10, `К начальному значению прибавляются 1 + 2 + 3 + 4 = 10. Получаем ${n + 10}.`]],
+  array: ["Проверка элементов массива", n => [`Сколько элементов в массиве [${n}, ${n + 3}, ${n - 2}, ${n + 1}] строго больше ${n}?`, 2, `Порог превышают ${n + 3} и ${n + 1}. Равный порогу элемент не учитываем.`]],
+  table: ["Относительная адресация", n => [`Формула =A${n}+B${n} записана в ячейке C${n}. Как она изменится при копировании на две строки вниз?`, `=A${n + 2}+B${n + 2}`, "Номера строк в обеих относительных ссылках увеличиваются на два, буквы столбцов сохраняются."]],
+  data: ["Фильтрация записей", n => [`В таблице четыре значения баллов: ${n}, ${n + 2}, ${n + 4}, ${n + 8}. Найди сумму баллов в строках, где балл не меньше ${n + 4}.`, 2 * n + 12, `После отбора остаются ${n + 4} и ${n + 8}. Их сумма равна ${2 * n + 12}.`]],
+  recursion: ["Рекурсивное вычисление", n => [`Дано F(0) = ${n}, F(k) = F(k − 1) + 2k при k > 0. Найди F(3).`, n + 12, `Три шага прибавляют 2, 4 и 6. Получаем ${n} + 12 = ${n + 12}.`]],
+  graph: ["Кратчайший путь в графе", n => [`В неориентированном графе длины рёбер AB, BC, AC равны ${n}, 3 и ${n + 5}. Найди длину кратчайшего пути из A в C.`, n + 3, `Через B путь имеет длину ${n + 3}, напрямую — ${n + 5}. Выбираем меньшую длину.`]],
+  motion: ["Равномерное движение", n => [`Тело движется со скоростью 4 м/с в течение ${n} с. Какой путь оно проходит?`, `${4 * n} м`, `Путь равен произведению скорости и времени: 4 × ${n} = ${4 * n} м.`]],
+  acceleration: ["Ускорение тела", n => [`За ${n} с скорость тела увеличилась с 2 до ${2 + 3 * n} м/с. Найди постоянное ускорение.`, "3 м/с²", `Изменение скорости равно ${3 * n} м/с. Делим на время ${n} с и получаем 3 м/с².`]],
+  density: ["Плотность тела", n => [`Масса образца равна ${3 * n} г, объём равен ${n} см³. Найди плотность в г/см³.`, 3, `Плотность равна массе, делённой на объём: ${3 * n} ÷ ${n} = 3 г/см³.`]],
+  molecules: ["Число молекул", n => [`Образец содержит ${n} моль вещества. Сколько молекул в образце? Прими Nₐ = 6 · 10²³ моль⁻¹.`, `${6 * n} · 10²³`, `Умножаем количество вещества ${n} моль на постоянную Авогадро.`]],
+  force: ["Второй закон Ньютона", n => [`На тело массой ${n} кг действует равнодействующая, сообщающая ему ускорение 2 м/с². Найди силу.`, `${2 * n} Н`, `По второму закону Ньютона F = ma = ${n} × 2 = ${2 * n} Н.`]],
+  pressure: ["Давление на опору", n => [`Тело давит на опору с силой ${10 * n} Н. Площадь контакта равна 0,1 м². Найди давление.`, `${100 * n} Па`, `p = F/S = ${10 * n} ÷ 0,1 = ${100 * n} Па.`]],
+  torque: ["Равновесие рычага", n => [`Сила ${2 * n} Н приложена перпендикулярно рычагу на расстоянии 0,3 м от оси. Какой должна быть противоположная по моменту сила с плечом 0,6 м для равновесия?`, `${n} Н`, `Приравниваем моменты: ${2 * n} × 0,3 = F × 0,6. Получаем F = ${n} Н.`]],
+  work: ["Механическая работа", n => [`Сила 5 Н переместила тело на ${n} м по направлению действия силы. Найди работу.`, `${5 * n} Дж`, `A = Fs = 5 × ${n} = ${5 * n} Дж.`]],
+  energy: ["Кинетическая энергия", n => [`Тело массой ${n} кг движется со скоростью 4 м/с. Найди кинетическую энергию.`, `${8 * n} Дж`, `Eₖ = mv²/2 = ${n} × 16 ÷ 2 = ${8 * n} Дж.`]],
+  wave: ["Длина волны", n => [`Волна распространяется со скоростью ${5 * n} м/с. Частота равна 5 Гц. Найди длину волны.`, `${n} м`, `λ = v/ν = ${5 * n} ÷ 5 = ${n} м.`]],
+  period: ["Период колебаний", n => [`Маятник совершил 20 колебаний за ${2 * n} с. Найди период.`, `${n / 10} с`, `Делим время ${2 * n} с на число колебаний 20.`]],
+  heat: ["Количество теплоты при нагревании", n => [`Нагрели 2 кг воды на ${n} °C. Прими c = 4200 Дж/(кг·°C). Сколько теплоты получила вода?`, `${8400 * n} Дж`, `Q = cmΔT = 4200 × 2 × ${n} = ${8400 * n} Дж.`]],
+  phase: ["Теплота плавления", n => [`Расплавили ${n} г льда при температуре плавления. Удельная теплота плавления 330 Дж/г. Найди количество теплоты.`, `${330 * n} Дж`, `Q = λm = 330 × ${n} = ${330 * n} Дж.`]],
+  thermo: ["Первый закон термодинамики", n => [`Газ получил ${10 * n} Дж теплоты и совершил работу ${4 * n} Дж. На сколько изменилась внутренняя энергия?`, `увеличилась на ${6 * n} Дж`, `ΔU = Q − A = ${10 * n} − ${4 * n} = ${6 * n} Дж.`]],
+  field: ["Работа электрического поля", n => [`Заряд ${n} мкКл проходит разность потенциалов 6 В. Найди модуль работы поля в мкДж.`, 6 * n, `Модуль работы равен |qU|. При заряде в мкКл получаем ${n} × 6 = ${6 * n} мкДж.`]],
+  ohm: ["Закон Ома", n => [`На резисторе ${n} Ом напряжение ${3 * n} В. Найди силу тока.`, "3 А", `I = U/R = ${3 * n} ÷ ${n} = 3 А.`]],
+  magnet: ["Сила Ампера", n => [`Проводник длиной 0,5 м перпендикулярен полю с индукцией 0,2 Тл. Сила тока ${n} А. Найди силу Ампера.`, `${n / 10} Н`, `F = BIl = 0,2 × ${n} × 0,5 = ${n / 10} Н.`]],
+  induction: ["Закон электромагнитной индукции", n => [`Поток через один виток изменился на ${4 * n} мВб за 2 с. Найди модуль средней ЭДС в мВ.`, 2 * n, `Делим модуль изменения потока на время: ${4 * n} ÷ 2 = ${2 * n} мВ.`]],
+  optics: ["Отражение света", n => [`Луч падает на плоское зеркало под углом ${n}° к нормали. Чему равен угол между падающим и отражённым лучами?`, `${2 * n}°`, `Угол отражения равен углу падения. Лучи по разные стороны нормали, поэтому складываем оба угла.`]],
+  photon: ["Энергия фотона", n => [`Частота света увеличилась в ${n} раз. Во сколько раз изменилась энергия фотона?`, `увеличилась в ${n} раз`, "По формуле E = hν энергия прямо пропорциональна частоте."]],
+  atom: ["Переход между уровнями атома", n => [`Энергия атома уменьшилась с ${n + 5} эВ до ${n} эВ. Какова энергия испущенного фотона?`, "5 эВ", `Энергия фотона равна разности уровней: ${n + 5} − ${n} = 5 эВ.`]],
+  decay: ["Период полураспада", n => [`В образце ${8 * n} нераспавшихся ядер. Сколько ядер в среднем останется через три периода полураспада?`, n, `За каждый период число ядер уменьшается вдвое. Делим ${8 * n} на 2³ = 8.`]]
+};
+
+for (const [type, [title, generate]] of Object.entries(supplementaryBank)) {
+  examples[type] = {
+    title,
+    variant(seed, difficulty) {
+      const start = { easy: 3, same: 10, hard: 43 }[difficulty];
+      const [condition, answer, solution] = generate(start + seed % 43);
+      return { condition, answer: String(answer).replace(/(\d)\.(\d)/g, "$1,$2"), solution };
+    }
+  };
+}
+
+const examPractice = {
+  math: [
+    ["decimal", "log"], ["oge-ma-3.1", "param"], ["parabola", "oge-ma-4.2"],
+    ["derivative", "integral"], ["oge-ma-8.4", "logic"], ["oge-ma-8.2", "oge-ma-8.1"],
+    ["oge-ma-7.5", "box", "cylinder"]
+  ],
+  info: [["file", "network"], ["digit", "bits", "logic", "image"], ["loop", "array", "recursion"], ["table", "data"]],
+  physicsOge: [["motion", "force", "energy"], ["heat", "phase"], ["ohm", "magnet", "optics"], ["decay", "atom"]],
+  physicsEge: {
+    "1.1": ["motion", "acceleration"], "1.2": ["force", "pressure"], "1.3": ["torque", "pressure"],
+    "1.4": ["energy", "work"], "1.5": ["period", "wave"], "2.1": ["molecules", "phase"],
+    "2.2": ["thermo", "heat"], "3.1": ["field"], "3.2": ["ohm"], "3.3": ["magnet"],
+    "3.4": ["induction"], "3.5": ["wave", "period"], "3.6": ["optics"],
+    "4.1": ["photon"], "4.2": ["atom"], "4.3": ["decay"]
+  }
+};
+
+const schoolPractice = {
+  Математика: {
+    5: ["oge-ma-1.1", "segment", "fraction", "oge-ma-7.5", "decimal", "box"],
+    6: ["oge-ma-1.1", "segment", "oge-ma-1.2", "symmetry", "oge-ma-2.1", "angles", "oge-ma-1.3", "oge-ma-6.2", "box"],
+    7: ["oge-ma-1.2", "angles", "oge-ma-2.3", "oge-ma-8.1", "oge-ma-3.3", "oge-ma-5.1", "angles", "oge-ma-8.4"],
+    8: ["oge-ma-2.5", "oge-ma-2.2", "oge-ma-7.3", "oge-ma-3.1", "oge-ma-7.5", "oge-ma-2.4", "similar", "oge-ma-3.3", "oge-ma-7.4", "oge-ma-8.2"],
+    9: ["parabola", "oge-ma-7.6", "oge-ma-4.2", "trig", "circle", "oge-ma-8.3"],
+    10: ["oge-ma-2.5", "box", "log", "box", "trig", "oge-ma-8.2"],
+    11: ["derivative", "derivative", "cylinder", "integral", "oge-ma-8.2", "log"]
+  },
+  Физика: {
+    7: ["particles", "motion", "density", "force", "pressure", "work"],
+    8: ["heat", "phase", "ohm", "magnet"],
+    9: ["acceleration", "force", "force", "energy", "wave", "optics", "decay"],
+    10: ["acceleration", "force", "torque", "molecules", "thermo", "field", "ohm"],
+    11: ["magnet", "induction", "period", "wave", "optics", "photon", "atom"]
+  },
+  Информатика: {
+    7: ["file", "bits", "image"],
+    8: ["digit", "logic", "loop", "loop"],
+    9: ["network", "graph", "array", "table"],
+    10: ["bits", "digit", "image", "logic", "graph", "network"],
+    11: ["graph", "recursion", "data", "bits"]
+  }
+};
+
+const practiceByTopic = [
+  [/относительн.*адреса|электронн.*таблиц|ячейк/, "table"],
+  [/файлов|файлы|каталог/, "file"],
+  [/систем.*счислен/, "digit"],
+  [/растров|кодирован.*изображ|кодирован.*цвет/, "image"],
+  [/информационн.*объём|единиц.*информац/, "bits"],
+  [/скорост.*передач/, "network"],
+  [/логическ.*высказыван|логическ.*операц/, "logic"],
+  [/рекурс/, "recursion"],
+  [/графы|граф$|кратчайш.*пут/, "graph"],
+  [/массив/, "array"],
+  [/теплов.*баланс|первый закон термодинамики/, "thermo"],
+  [/количество теплоты|теплоёмк/, "heat"],
+  [/плавлен|кристаллизац/, "phase"],
+  [/молекул.*идеальн|авогадро/, "molecules"],
+  [/равноускор|ускорени[ея]/, "acceleration"],
+  [/равномерн.*прямолин|равномерное движение$/, "motion"],
+  [/второй закон ньютона/, "force"],
+  [/плотност/, "density"],
+  [/кинетическ.*энерги/, "energy"],
+  [/работа силы|механическ.*работ/, "work"],
+  [/момент силы|рычаг/, "torque"],
+  [/период.*колебан/, "period"],
+  [/длина волны|скорость распространения волны/, "wave"],
+  [/закон ома.*участ|^закон ома$/, "ohm"],
+  [/сил[аы] ампера/, "magnet"],
+  [/закон.*индукци.*фарадея|поток.*магнит/, "induction"],
+  [/отражение света|законы отражения/, "optics"],
+  [/энергия фотона|^фотоны$/, "photon"],
+  [/постулат.*бора/, "atom"],
+  [/полураспад|радиоактивн.*распад/, "decay"],
+  [/логарифмическ.*уравнен|^логарифмы$/, "log"],
+  [/тригонометрическ.*аргумент|синус.*косинус/, "trig"],
+  [/параметр/, "param"],
+  [/первообразн|интеграл/, "integral"],
+  [/производна|дифференцирован/, "derivative"],
+  [/парабол|квадратичн.*функци/, "parabola"],
+  [/квадратн.*уравнен|теорема виета|дискриминант/, "oge-ma-3.1"],
+  [/арифметическ.*прогресси/, "oge-ma-4.2"],
+  [/объём.*параллелепипед|параллелепипед|^призма$/, "box"],
+  [/цилиндр|тела.*вращения/, "cylinder"],
+  [/сумма углов треугольника/, "angles"],
+  [/подобие/, "similar"],
+  [/длина окружности/, "circle"],
+  [/вписанн.*угол/, "oge-ma-7.4"],
+  [/процент/, "oge-ma-1.2"],
+  [/квадратн.*корн|арифметическ.*корн/, "oge-ma-2.5"],
+  [/обыкновенн.*дроб|часть от числа/, "fraction"],
+  [/десятичн.*дроб/, "decimal"],
+  [/множества|диаграмм.*венна/, "oge-ma-8.4"],
+  [/комбинаторик|правило умножения/, "oge-ma-8.3"],
+  [/вероятност/, "oge-ma-8.2"],
+  [/среднее арифметическ|средние значения/, "oge-ma-8.1"]
+];
+
+function practiceForTopic(block, topic, record) {
+  const name = subject.value;
+  const mode = program.value;
+  const exact = "oge-ma-" + record?.code;
+  if (mode === "ОГЭ" && name === "Математика" && Object.hasOwn(examples, exact)) {
+    return { types: [exact] };
+  }
+  if (/^(Треугольник|Фигуры на плоскости)$/.test(topic)) {
+    return { types: ["similar", "angles"] };
+  }
+  const matches = practiceByTopic.find(([pattern, type]) =>
+    (name.startsWith("Математика") ? mathematicalPractice.has(type)
+      : name === "Физика" ? physicalPractice.has(type) : computingPractice.has(type))
+    && pattern.test(topic.toLowerCase()));
+  if (matches) return { types: [matches[1]] };
+
+  if (mode === "По классам") {
+    const index = Object.keys(schoolCatalog[name][grade.value]).indexOf(block);
+    return { types: [schoolPractice[name][grade.value][index]], sectionPractice: true };
+  }
+
+  const section = Number(record.code.split(".")[0]) - 1;
+  const types = name === "Физика"
+    ? mode === "ОГЭ" ? examPractice.physicsOge[section]
+      : examPractice.physicsEge[record.code.split(".").slice(0, 2).join(".")]
+    : name === "Информатика" ? examPractice.info[section] : examPractice.math[section];
+  return { types, sectionPractice: true };
+}
+
+const mathematicalPractice = new Set(["decimal", "fraction", "circle", "segment", "symmetry", "box", "cylinder", "log", "trig", "param", "derivative", "integral", "parabola", "angles", "similar", ...Object.keys(ogeMathBank).map(code => "oge-ma-" + code)]);
+const physicalPractice = new Set(Object.values(examPractice.physicsEge).flat().concat("density", "phase", "particles"));
+const computingPractice = new Set(examPractice.info.flat().concat("graph"));
+
 const byId = id => document.getElementById(id);
 const program = byId("program");
 const subject = byId("subject");
@@ -244,20 +437,17 @@ function showTopic(block, topic, record) {
   );
   if (record?.description) detail.append(element("p", record.description));
   if (record?.level) detail.append(element("p", "Уровень школьной программы по кодификатору: " + record.level, "muted"));
-  const bankType = "oge-ma-" + record?.code;
-  const hasBank = program.value === "ОГЭ" && subject.value === "Математика" && Object.hasOwn(examples, bankType);
-  const types = hasBank ? [bankType] : /^(Треугольник|Фигуры на плоскости)$/.test(topic)
-    ? ["similar", "angles"]
-    : /подобие/i.test(topic) ? ["similar"] : /углов треугольника/i.test(topic) ? ["angles"] : [];
-  if (!types.length) {
-    detail.append(element("p", "Для этой темы ещё предстоит добавить материалы.", "muted"));
-    return;
+  const { types, sectionPractice } = practiceForTopic(block, topic, record);
+  detail.append(element("h3", sectionPractice ? "Задачи по разделу" : "Задачи с решениями"));
+  if (sectionPractice) {
+    detail.append(element("p", "Пока здесь практика по разделу. Конкретный приём указан у каждой задачи.", "muted"));
   }
-  if (!hasBank) detail.append(element("p", "У подобных треугольников отношения соответствующих сторон равны. Сумма внутренних углов любого треугольника равна 180°."));
-  detail.append(element("h3", "Задачи с решениями"));
-  const practice = types.flatMap(type => hasBank
-    ? [0, 1, 2].map(seed => ({ ...examples[type].variant(seed, "same"), title: examples[type].title, type }))
-    : [{ ...examples[type], type }]);
+  const practice = types.flatMap(type => {
+    const template = examples[type];
+    const variants = template.condition ? [template] : [0, 1, 2].slice(0, types.length === 1 ? 3 : 1)
+      .map(seed => template.variant(seed, "same"));
+    return variants.map(variant => ({ ...variant, title: template.title, type }));
+  });
   for (const example of practice) {
     const { type } = example;
     const card = element("div", "", "example");
@@ -486,8 +676,10 @@ byId("generate").addEventListener("click", () => {
     variantFor(eligible[index % eligible.length].type, difficulty, used));
   if (byId("review").checked) {
     const types = new Set(eligible.map(task => task.type));
-    const saved = savedTasks.find(task => !types.has(task.type) && !used.has(task.condition));
-    const reviewType = Object.keys(examples).find(type => !types.has(type)) || eligible[0].type;
+    const originalType = eligible[0].type;
+    const pool = [mathematicalPractice, physicalPractice, computingPractice].find(group => group.has(originalType));
+    const saved = savedTasks.find(task => pool?.has(task.type) && !types.has(task.type) && !used.has(task.condition));
+    const reviewType = [...(pool ?? [])].find(type => !types.has(type)) || originalType;
     homework.push(saved ? { ...saved, review: true } : variantFor(reviewType, "same", used, true));
   }
   homeworkStudent = byId("student").value.trim();
@@ -543,8 +735,10 @@ byId("word-homework").addEventListener("click", () => downloadHomeworkWord(false
 byId("word-solutions").addEventListener("click", () => downloadHomeworkWord(true));
 
 const taskTypeSelect = byId("task-type");
-for (const [code, [title]] of Object.entries(ogeMathBank)) {
-  taskTypeSelect.append(new Option(`ОГЭ ${code} · ${title}`, "oge-ma-" + code));
+for (const [type, example] of Object.entries(examples)) {
+  if (type === "similar" || type === "angles") continue;
+  const prefix = type.startsWith("oge-ma-") ? `ОГЭ ${type.slice(7)} · ` : "";
+  taskTypeSelect.append(new Option(prefix + example.title, type));
 }
 
 program.value = "ОГЭ";
