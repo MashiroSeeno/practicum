@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Практикум</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="exam-catalog.js"></script>
+<script defer src="word-export.js"></script>
+<script defer src="app.js"></script>
+<script defer src="photo-ocr.js"></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span>∑</span> Практикум</div><nav aria-label="Разделы сайта"><button id="catalog-tab" aria-pressed="true">Справочник</button><button id="lesson-tab" aria-pressed="false">Занятие <span id="count">0</span></button><button id="collection-tab" aria-pressed="false">Подборка</button></nav></header>
+<main>
+<section id="catalog">
+<div class="intro"><p class="eyebrow">Материалы для урока</p><h1>Справочник</h1><p>Выбери тему и добавь в занятие задачи, которые вы разобрали.</p></div>
+<div class="filters">
+<label>Программа<select id="program"><option>По классам</option><option>ОГЭ</option><option>ЕГЭ</option></select></label>
+<label>Предмет<select id="subject"></select></label>
+<label id="grade-label">Класс<select id="grade"></select></label>
+<label class="search">Поиск по темам<input id="search" type="search" placeholder="Например, подобие"></label>
+</div>
+<p id="exam-source" class="muted exam-source" hidden></p>
+<div class="layout"><aside class="card"><h2>Разделы и темы</h2><div id="topics"></div></aside><article class="card detail" id="detail"></article></div>
+</section>
+<section id="lesson" hidden>
+<div class="intro"><p class="eyebrow">Кабинет преподавателя</p><h1>Занятие и ДЗ</h1><p>Добавь разобранные задачи, затем собери похожие варианты для ученика.</p></div>
+<div class="layout lesson-layout">
+<div class="card">
+<label>Ученик<input id="student" placeholder="Имя ученика"></label>
+<label>Условие задачи с урока<textarea id="custom" rows="3" placeholder="Вставь условие задачи"></textarea></label>
+<div class="photo-tools">
+<label>Фото или скриншот<input id="photo" type="file" accept="image/*"></label>
+<button id="recognize" class="secondary" disabled>Распознать текст</button>
+<p id="photo-status" class="muted" role="status">Можно вставить скриншот в поле условия.</p>
+</div>
+<label>Тип для подбора аналога<select id="task-type"><option value="">Не выбран</option><option value="similar">Подобие треугольников</option><option value="angles">Сумма углов треугольника</option></select></label>
+<button id="add-custom" class="secondary">Добавить в занятие</button>
+<p id="lesson-status" role="status"></p>
+</div>
+<div class="card"><h2>Задачи с урока</h2><div id="lesson-list"></div>
+<div class="hw-settings">
+<label>Сложность<select id="difficulty"><option value="same">Как на уроке</option><option value="easy">Чуть проще</option><option value="hard">Чуть сложнее</option></select></label>
+<label>Количество аналогов<input id="amount" type="number" min="1" max="30" placeholder="По числу задач"></label>
+<label class="check"><input id="review" type="checkbox"> Добавить задачу на повторение</label>
+</div>
+<button id="generate" class="primary">Собрать ДЗ</button></div>
+</div>
+<div id="homework" class="card homework" hidden>
+<div class="output-head"><h2 id="hw-title">Домашнее задание</h2><button id="copy" class="secondary">Скопировать ученику</button></div>
+<div class="word-actions"><button id="word-homework" class="primary">Скачать ДЗ в Word</button><button id="word-solutions" class="secondary">Скачать решения в Word</button></div>
+<ol id="conditions"></ol>
+<details id="key"><summary>Открыть ключ</summary><ol id="solutions"></ol></details>
+<textarea id="copy-fallback" aria-label="Условия для копирования" readonly hidden rows="4"></textarea>
+<p id="copy-status" role="status"></p>
+</div>
+</section>
+<section id="collection" hidden>
+<div class="intro"><h1>Моя подборка</h1><p>Здесь собраны варианты, которые ты сохранила из домашнего задания.</p></div>
+<div class="card" id="saved-tasks"></div>
+<p id="collection-status" role="status"></p>
+</section>
+</main>
+</body>
+</html>
