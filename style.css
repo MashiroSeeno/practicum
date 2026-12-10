@@ -39,3 +39,20 @@ summary{font-weight:650}aside button{display:block;width:100%;text-align:left;fo
 .theory{background:#edf5ee;border-left:3px solid var(--green);border-radius:8px;padding:14px 16px;margin:14px 0 18px}
 .theory h3{margin:0 0 6px;font-size:17px}
 .theory p{margin:0;max-width:66ch}
+.topic-theory{margin:18px 0 24px}
+.topic-theory>h3{margin:0 0 10px}
+.topic-theory-block{border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:12px}
+.topic-theory-block h4{margin:0 0 7px;font-size:17px}
+.topic-theory-block p:last-child{margin-bottom:0}
+.topic-theory-formula,.topic-theory-note{background:#edf5ee;border-radius:8px;padding:11px 13px;margin:10px 0}
+.topic-theory-formula p{margin:0 0 6px}
+.formula-line{font-size:clamp(16px,2.4vw,20px);color:var(--green);font-weight:750}
+.topic-theory-figure{background:var(--paper);border-radius:8px;margin:10px 0;padding:10px}
+.topic-theory-figure img{display:block;width:min(100%,360px);height:auto;margin:auto}
+.topic-theory-figure figcaption,.topic-theory-table caption,.topic-theory-source{font-size:14px;color:var(--muted)}
+.topic-theory-table{width:100%;border-collapse:collapse;font-size:clamp(13px,2vw,15px)}
+.topic-theory-table caption{text-align:left;margin:0 0 7px}
+.topic-theory-table th,.topic-theory-table td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:left}
+.topic-theory-table thead th{background:#edf5ee}
+.topic-theory-table tbody th{font-weight:500}
+.topic-theory-source{text-underline-offset:2px}

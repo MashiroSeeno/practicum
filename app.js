@@ -233,7 +233,9 @@ const supplementaryBank = {
   wave: ["Длина волны", n => [`Волна распространяется со скоростью ${5 * n} м/с. Частота равна 5 Гц. Найди длину волны.`, `${n} м`, `λ = v/ν = ${5 * n} ÷ 5 = ${n} м.`]],
   period: ["Период колебаний", n => [`Маятник совершил 20 колебаний за ${2 * n} с. Найди период.`, `${n / 10} с`, `Делим время ${2 * n} с на число колебаний 20.`]],
   heat: ["Количество теплоты при нагревании", n => [`Нагрели 2 кг воды на ${n} °C. Прими c = 4200 Дж/(кг·°C). Сколько теплоты получила вода?`, `${8400 * n} Дж`, `Q = cmΔT = 4200 × 2 × ${n} = ${8400 * n} Дж.`]],
-  phase: ["Теплота плавления", n => [`Расплавили ${n} г льда при температуре плавления. Удельная теплота плавления 330 Дж/г. Найди количество теплоты.`, `${330 * n} Дж`, `Q = λm = 330 × ${n} = ${330 * n} Дж.`]],
+  phase: ["Теплота плавления", n => [`Расплавили ${n} г льда при температуре плавления. Удельная теплота плавления 340 Дж/г. Найди количество теплоты.`, `${340 * n} Дж`, `Q = λm = 340 × ${n} = ${340 * n} Дж.`]],
+  vapor: ["Парообразование при температуре кипения", n => [`Вода массой ${n} г находится при 100 °C. Сколько килоджоулей нужно, чтобы превратить её в пар? Прими L = 2300 кДж/кг.`, `${23 * n / 10} кДж`, `Переводим массу в килограммы и умножаем её на L: Q = 2300 × (${n}/1000) = ${23 * n / 10} кДж.`]],
+  condense: ["Теплота конденсации", n => [`При 100 °C сконденсировалось ${n} г водяного пара. Сколько килоджоулей выделилось? Прими L = 2300 кДж/кг.`, `${23 * n / 10} кДж`, `Умножаем удельную теплоту на массу в килограммах: Q = 2300 × (${n}/1000) = ${23 * n / 10} кДж.`]],
   thermo: ["Первый закон термодинамики", n => [`Газ получил ${10 * n} Дж теплоты и совершил работу ${4 * n} Дж. На сколько изменилась внутренняя энергия?`, `увеличилась на ${6 * n} Дж`, `ΔU = Q − A = ${10 * n} − ${4 * n} = ${6 * n} Дж.`]],
   field: ["Работа электрического поля", n => [`Заряд ${n} мкКл проходит разность потенциалов 6 В. Найди модуль работы поля в мкДж.`, 6 * n, `Модуль работы равен |qU|. При заряде в мкКл получаем ${n} × 6 = ${6 * n} мкДж.`]],
   ohm: ["Закон Ома", n => [`На резисторе ${n} Ом напряжение ${3 * n} В. Найди силу тока.`, "3 А", `I = U/R = ${3 * n} ÷ ${n} = 3 А.`]],
@@ -313,6 +315,8 @@ const practiceByTopic = [
   [/теплов.*баланс|первый закон термодинамики/, "thermo"],
   [/количество теплоты|теплоёмк/, "heat"],
   [/плавлен|кристаллизац/, "phase"],
+  [/^конденсация$/, "condense"],
+  [/^испарение$|^кипение$/, "vapor"],
   [/молекул.*идеальн|авогадро/, "molecules"],
   [/равноускор|ускорени[ея]/, "acceleration"],
   [/равномерн.*прямолин|равномерное движение$/, "motion"],
@@ -384,7 +388,7 @@ function practiceForTopic(block, topic, record) {
 }
 
 const mathematicalPractice = new Set(["decimal", "fraction", "circle", "segment", "symmetry", "box", "cylinder", "log", "trig", "param", "derivative", "integral", "parabola", "angles", "similar", ...Object.keys(ogeMathBank).map(code => "oge-ma-" + code)]);
-const physicalPractice = new Set(Object.values(examPractice.physicsEge).flat().concat("density", "phase", "particles"));
+const physicalPractice = new Set(Object.values(examPractice.physicsEge).flat().concat("density", "phase", "particles", "vapor", "condense"));
 const computingPractice = new Set(examPractice.info.flat().concat("graph"));
 
 const byId = id => document.getElementById(id);
@@ -438,8 +442,11 @@ function showTopic(block, topic, record) {
   if (record?.description) detail.append(element("p", record.description));
   if (record?.level) detail.append(element("p", "Уровень школьной программы по кодификатору: " + record.level, "muted"));
   if (program.value === "По классам") {
+    const lesson = grade.value === "8" ? detailedSchoolTheory[subject.value]?.[topic] : undefined;
     const note = schoolTheory[subject.value]?.[grade.value]?.[block];
-    if (note) {
+    if (lesson) {
+      detail.append(renderLessonTheory(lesson));
+    } else if (note) {
       const theory = element("section", "", "theory");
       theory.append(element("h3", "Краткая теория раздела"), element("p", note));
       detail.append(theory);
