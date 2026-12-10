@@ -20,7 +20,7 @@ const geometryReference = "https://www.gymnasia.com.ua/Files/8_klass/Gymnasia_Me
 const geometryLessons = [
   {
     title: "Определение и коэффициент подобия",
-    text: "У подобных треугольников соответствующие углы равны, а соответствующие стороны пропорциональны. Запись △ABC ∼ △A₁B₁C₁ задаёт порядок соответствия: A ↔ A₁, B ↔ B₁, C ↔ C₁.",
+    text: "Представь одну и ту же фигуру в двух размерах. При увеличении углы сохраняются, а все стороны меняются в одно и то же число раз. Такие треугольники называют подобными. Запись △ABC ∼ △A₁B₁C₁ задаёт порядок соответствия: A ↔ A₁, B ↔ B₁, C ↔ C₁.",
     words: "Коэффициент подобия первого треугольника ко второму — отношение стороны первого к соответствующей стороне второго. В обратном направлении коэффициент равен 1/k.",
     formula: "k = AB/A₁B₁ = BC/B₁C₁ = AC/A₁C₁",
     diagram: "matching",
@@ -28,28 +28,32 @@ const geometryLessons = [
   },
   {
     title: "Теорема Фалеса",
-    text: "Если на одной стороне угла отложить последовательные равные отрезки и через их концы провести параллельные прямые, на другой стороне угла получатся равные отрезки. В обобщении соответствующие отрезки пропорциональны.",
+    text: "Представь две дорожки, которые расходятся из точки O. На верхней поставь метки через одинаковые промежутки. Соедини каждую метку с нижней дорожкой так, чтобы все соединяющие линии шли параллельно. На нижней дорожке промежутки тоже будут одинаковыми между собой.",
+    words: "А если промежутки разные? Когда верхний промежуток относится к соседнему как 2 к 3, на нижней дорожке соответствующие промежутки тоже относятся как 2 к 3.",
     formula: "A₁A₂/A₂A₃ = B₁B₂/B₂B₃",
     diagram: "thales",
-    caption: "Прямые A₁B₁, A₂B₂ и A₃B₃ параллельны. Например, если A₁A₂ : A₂A₃ = 2 : 3, то B₁B₂ : B₂B₃ = 2 : 3."
+    caption: "Зелёные промежутки соответствуют друг другу, оранжевые — друг другу. Здесь показан общий случай, когда соседние промежутки имеют разную длину."
   },
   {
     title: "Первый признак · по двум углам",
-    text: "Если два угла одного треугольника равны двум соответствующим углам другого, треугольники подобны. Третий угол тоже равен соответствующему, потому что сумма углов каждого треугольника равна 180°.",
+    text: "Сравни углы с дугами одного цвета. Если совпали зелёные углы и совпали оранжевые, треугольники подобны, даже если один заметно больше другого.",
+    proof: "Сумма углов треугольника равна 180°. Поэтому совпадает и третий угол. Если уменьшить или увеличить один треугольник до длины соответствующей стороны другого, получатся равные треугольники по стороне и двум прилежащим к ней углам.",
     formula: "∠A = ∠A₁ и ∠C = ∠C₁ ⇒ △ABC ∼ △A₁B₁C₁",
     diagram: "angles",
     caption: "Зелёные дуги отмечают углы при A и A₁, оранжевые — при C и C₁. Пропорциональность сторон следует из подобия."
   },
   {
     title: "Второй признак · по двум сторонам и углу между ними",
-    text: "Две стороны первого треугольника пропорциональны двум соответствующим сторонам второго, а углы, заключённые между этими сторонами, равны.",
+    text: "Сравни зелёные стороны, затем синие. Если эти две пары отличаются в одно и то же число раз, проверь угол между ними. Если и он совпадает, треугольники подобны.",
+    proof: "Измени масштаб первого треугольника так, чтобы зелёная сторона стала равна зелёной стороне второго. Синяя сторона тоже совпадёт по длине. Угол между сторонами при изменении масштаба сохраняется. Полученные треугольники равны по двум сторонам и углу между ними.",
     formula: "AB/A₁B₁ = AC/A₁C₁ и ∠A = ∠A₁ ⇒ △ABC ∼ △A₁B₁C₁",
     diagram: "included",
     caption: "Зелёная и синяя стороны образуют угол при A. Сравнивают именно этот угол с углом при A₁."
   },
   {
     title: "Третий признак · по трём сторонам",
-    text: "Если отношения всех трёх пар соответствующих сторон одинаковы, треугольники подобны.",
+    text: "Сопоставь стороны одного цвета. Если каждая сторона одного треугольника увеличилась или уменьшилась в одно и то же число раз, треугольники подобны.",
+    proof: "Увеличь или уменьши первый треугольник так, чтобы его зелёная сторона сравнялась по длине со второй зелёной. Тогда из общего отношения следуют равенства и для других двух пар. Треугольники после изменения масштаба равны по трём сторонам.",
     formula: "AB/A₁B₁ = BC/B₁C₁ = AC/A₁C₁ ⇒ △ABC ∼ △A₁B₁C₁",
     diagram: "matching",
     caption: "Сравниваем три пары сторон одного цвета. Например, у треугольников со сторонами 3, 4, 5 и 6, 8, 10 все три отношения равны 1/2."
@@ -123,6 +127,17 @@ const detailedSchoolTheory = {
     }
   },
   Математика: {
+    "Многоугольники": {
+      source: [geometryReference.split("#")[0], "А. Г. Мерзляк, В. Б. Полонский, М. С. Якир · геометрия, 8 класс · многоугольники"],
+      sections: [
+        {title:"Стороны, вершины и диагонали",diagram:"polygon",caption:"A, B, C, D и E — вершины. Зелёная граница состоит из пяти сторон. Синие отрезки AC и AD — диагонали.",
+          text:"Представь замкнутый забор из прямых секций. Каждая секция — сторона, а место стыка двух сторон — вершина. Многоугольник состоит из такой границы и области внутри неё. Диагональ соединяет две вершины, которые не соседствуют."},
+        {title:"Сумма углов выпуклого многоугольника",diagram:"polygon",caption:"Две синие диагонали из A делят пятиугольник на три треугольника.",
+          text:"Проведи из одной вершины все диагонали. У выпуклого многоугольника они идут внутри фигуры и разбивают её на треугольники. Число треугольников на два меньше числа сторон, а каждый даёт 180°.",
+          formula:"S углов = (n − 2) · 180°",symbols:"n — число сторон. Например, у пятиугольника (5 − 2) · 180° = 540°.",
+          proof:"На рисунке из вершины A получились △ABC, △ACD и △ADE. Их углы складываются в углы исходного пятиугольника. В общем случае вдоль границы от B до последней вершины есть n − 2 стороны, и каждой из них соответствует ровно один треугольник с вершиной A."}
+      ]
+    },
     "Подобие": {source:[geometryReference,"А. Г. Мерзляк, В. Б. Полонский, М. С. Якир · геометрия, 8 класс · подобие треугольников"],sections:geometryLessons}
   }
 };
@@ -162,8 +177,16 @@ function lessonDrawing(kind) {
         <path d="M 55 120 L 111 83 H 217 L 279 39" stroke="${green}" stroke-width="3"/>
         <g fill="${ink}"><text x="12" y="24">t, °C</text><text x="244" y="152">время</text><text x="57" y="80">t плавл.</text><text x="126" y="70">плавление</text></g>`;
       break;
+    case "polygon":
+      content = `<path d="M 54 133 L 36 61 L 102 20 L 211 48 L 254 131 Z" fill="#e1f3eb" stroke="${green}" stroke-width="3"/>
+        <path d="M 54 133 L 102 20 M 54 133 L 211 48" stroke="${blue}" stroke-dasharray="6 4" stroke-width="2.4"/>
+        <g fill="${ink}"><text x="44" y="152">A</text><text x="20" y="61">B</text><text x="97" y="14">C</text>
+          <text x="216" y="43">D</text><text x="259" y="141">E</text></g>`;
+      break;
     case "thales":
       content = `<path d="M 16 86 L 287 17 M 16 86 L 287 154" stroke="${ink}" stroke-width="2"/>
+        <path d="M 66 73.3 L 128 57.5 M 66 98.5 L 128 114.1" stroke="${green}" stroke-width="3.5"/>
+        <path d="M 128 57.5 L 221 33.8 M 128 114.1 L 221 137.4" stroke="${orange}" stroke-width="3.5"/>
         <path d="M 66 73.3 V 98.5 M 128 57.5 V 114.1 M 221 33.8 V 137.4" stroke="${blue}" stroke-width="2"/>
         <g fill="${ink}"><text x="5" y="88">O</text>
           <text x="58" y="65">A₁</text><text x="120" y="49">A₂</text><text x="213" y="26">A₃</text>
@@ -185,17 +208,20 @@ function lessonDrawing(kind) {
 function renderLessonTheory(lesson) {
   const article = element("section", "", "topic-theory");
   article.append(element("h3", "Теория по теме"));
-  for (const section of lesson.sections) {
+  if (lesson.sections.length >= 5) {
+    const contents = element("nav", "", "topic-theory-contents");
+    contents.setAttribute("aria-label", "Оглавление темы");
+    lesson.sections.forEach((section, index) => {
+      const link = element("a", section.title);
+      link.href = "#theory-section-" + (index + 1);
+      contents.append(link);
+    });
+    article.append(contents);
+  }
+  for (const [index, section] of lesson.sections.entries()) {
     const block = element("section", "", "topic-theory-block");
+    block.id = "theory-section-" + (index + 1);
     block.append(element("h4", section.title));
-    if (section.text) block.append(element("p", section.text));
-    if (section.words || section.formula) {
-      const formula = element("div", "", "topic-theory-formula");
-      if (section.words) formula.append(element("p", section.words));
-      if (section.formula) formula.append(element("p", section.formula, "formula-line"));
-      if (section.symbols) formula.append(element("p", section.symbols));
-      block.append(formula);
-    }
     if (section.diagram) {
       const figure = element("figure", "", "topic-theory-figure");
       const diagram = element("img", "");
@@ -203,8 +229,21 @@ function renderLessonTheory(lesson) {
       diagram.alt = "Схема: " + section.title;
       diagram.width = 360;
       diagram.height = section.diagram === "melting" ? 166 : 174;
-      figure.append(diagram, element("figcaption", section.caption));
+      figure.append(diagram, mathText("figcaption", section.caption));
       block.append(figure);
+    }
+    if (section.text) block.append(mathText("p", section.text));
+    if (section.words || section.formula) {
+      const formula = element("div", "", "topic-theory-formula");
+      if (section.words) formula.append(mathText("p", section.words));
+      if (section.formula) formula.append(mathText("p", section.formula, "formula-line"));
+      if (section.symbols) formula.append(mathText("p", section.symbols));
+      block.append(formula);
+    }
+    if (section.proof) {
+      const proof = element("details", "", "topic-theory-proof");
+      proof.append(element("summary", "Показать доказательство"), mathText("p", section.proof));
+      block.append(proof);
     }
     if (section.table) {
       const { headings, rows, caption } = section.table;
@@ -230,7 +269,7 @@ function renderLessonTheory(lesson) {
       table.append(element("caption", caption), header, body);
       block.append(table);
     }
-    if (section.extra) block.append(element("p", section.extra, "topic-theory-note"));
+    if (section.extra) block.append(mathText("p", section.extra, "topic-theory-note"));
     article.append(block);
   }
   const [url, title] = lesson.source;
@@ -238,4 +277,29 @@ function renderLessonTheory(lesson) {
   source.href = url;
   article.append(source);
   return article;
+}
+
+// Preserve the plain-text expression for copy and export. Typeset fractions on screen.
+function mathText(tag, text, className) {
+  const pattern = /(?<![\p{L}\d/])((?:[A-ZА-ЯЁ][A-ZА-ЯЁ₀-₉]*(?:\([A-ZА-ЯЁ₀-₉]+\))?|[a-zα-ω][₀-₉⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻]*|\d+(?:[.,]\d+)?|\([^()]+\)[a-z]?)\s*)\/\s*((?:[A-ZА-ЯЁ][A-ZА-ЯЁ₀-₉]*(?:\([A-ZА-ЯЁ₀-₉]+\))?|[a-zα-ω][₀-₉⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻]*|\d+(?:[.,]\d+)?|\([^()]+\)))(?![\p{L}\d/])/gu;
+  const node = element(tag, "", className);
+  let offset = 0;
+  for (const match of text.matchAll(pattern)) {
+    const [raw, numerator, denominator] = match;
+    node.append(text.slice(offset, match.index));
+    // Use the MathML namespace so the browser lays out the fraction and exposes it to screen readers.
+    const math = document.createElementNS("http://www.w3.org/1998/Math/MathML", "math");
+    math.setAttribute("class", "stacked-fraction");
+    const bar = document.createElementNS(math.namespaceURI, "mfrac");
+    for (const part of [numerator.trim(), denominator]) {
+      const value = document.createElementNS(math.namespaceURI, "mtext");
+      value.textContent = part;
+      bar.append(value);
+    }
+    math.append(bar);
+    node.append(math);
+    offset = match.index + raw.length;
+  }
+  node.append(text.slice(offset));
+  return node;
 }

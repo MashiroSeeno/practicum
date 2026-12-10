@@ -448,7 +448,7 @@ function showTopic(block, topic, record) {
       detail.append(renderLessonTheory(lesson));
     } else if (note) {
       const theory = element("section", "", "theory");
-      theory.append(element("h3", "Краткая теория раздела"), element("p", note));
+      theory.append(element("h3", "Краткая теория раздела"), mathText("p", note));
       detail.append(theory);
     }
   }
@@ -467,17 +467,24 @@ function showTopic(block, topic, record) {
     const { type } = example;
     const card = element("div", "", "example");
     const solution = element("details", "");
-    solution.append(element("summary", "Показать решение"), element("p", example.solution));
-    if (example.answer) solution.append(element("strong", "Ответ: " + example.answer));
+    solution.append(element("summary", "Показать решение"), mathText("p", example.solution));
+    if (example.answer) solution.append(mathText("strong", "Ответ: " + example.answer));
     const add = element("button", "Добавить в занятие", "secondary");
     add.addEventListener("click", () => {
       addTask(example.condition, type);
       add.textContent = "Добавить ещё раз";
     });
-    card.append(element("strong", example.title), element("p", example.condition), solution, add);
+    card.append(element("strong", example.title), mathText("p", example.condition), solution, add);
     detail.append(card);
   }
 }
+
+const schoolGeometryBlocks = new Set([
+  "Углы и треугольники", "Параллельные прямые и углы треугольника",
+  "Четырёхугольники", "Площадь", "Подобные треугольники", "Окружность",
+  "Векторы и координаты", "Соотношения в треугольнике", "Длина окружности и площадь круга",
+  "Прямые и плоскости", "Многогранники", "Тела вращения"
+]);
 
 function renderTopics() {
   const school = program.value === "По классам";
@@ -499,6 +506,16 @@ function renderTopics() {
   }
   detail.replaceChildren(element("h2", "Выбери тему"), element("p", "Описание и доступные задачи откроются здесь.", "muted"));
   const parents = new Map();
+  const mathBranches = school && subject.value === "Математика" && Number(grade.value) >= 7;
+  const disciplines = new Map();
+  if (mathBranches) {
+    for (const name of ["Алгебра", "Геометрия"]) {
+      const group = element("details", "", "math-discipline");
+      group.open = true;
+      group.append(element("summary", name));
+      disciplines.set(name, group);
+    }
+  }
   for (const [block, topics] of Object.entries(blocks)) {
     const matches = topics.filter(topic => {
       const searchable = school ? topic : [topic.code, topic.label, topic.description].join(" ");
@@ -518,6 +535,8 @@ function renderTopics() {
         host.append(parent);
       }
       parents.get(main).append(group);
+    } else if (mathBranches) {
+      disciplines.get(schoolGeometryBlocks.has(block) ? "Геометрия" : "Алгебра").append(group);
     } else {
       host.append(group);
     }
@@ -527,6 +546,9 @@ function renderTopics() {
       button.addEventListener("click", () => showTopic(block, label, school ? undefined : topic));
       group.append(button);
     }
+  }
+  for (const group of disciplines.values()) {
+    if (group.children.length > 1) host.append(group);
   }
   if (!host.children.length) host.append(element("p", "Темы не найдены.", "muted"));
 }
@@ -542,7 +564,7 @@ function renderLesson() {
   tasks.forEach(({ condition, type }, index) => {
     const row = element("div", "", "lesson-row");
     const description = element("div", "");
-    description.append(element("p", condition), element("small", type ? examples[type].title : "Тип для подбора не указан", "muted"));
+    description.append(mathText("p", condition), element("small", type ? examples[type].title : "Тип для подбора не указан", "muted"));
     const remove = element("button", "Убрать");
     remove.addEventListener("click", () => {
       tasks.splice(index, 1);
@@ -626,8 +648,8 @@ function renderCollection() {
       renderCollection();
     });
     const solution = element("details", "");
-    solution.append(element("summary", "Ответ: " + task.answer), element("p", task.solution));
-    row.append(element("strong", task.topic), element("p", task.condition), solution, add, remove);
+    solution.append(mathText("summary", "Ответ: " + task.answer), mathText("p", task.solution));
+    row.append(element("strong", task.topic), mathText("p", task.condition), solution, add, remove);
     host.append(row);
   }
 }
@@ -642,7 +664,7 @@ function renderHomework() {
   homework.forEach((task, index) => {
     const item = element("li", "");
     if (task.review) item.append(element("span", "На повторение", "review-label"));
-    item.append(element("div", task.condition));
+    item.append(mathText("div", task.condition));
     const actions = element("div", "", "task-actions");
     const replace = element("button", "Заменить", "secondary");
     replace.addEventListener("click", () => {
@@ -668,7 +690,7 @@ function renderHomework() {
     const keyItem = element("li", "");
     const explanation = element("details", "");
     explanation.open = Boolean(openSolutions[index]);
-    explanation.append(element("summary", "Ответ: " + task.answer), element("p", task.solution));
+    explanation.append(mathText("summary", "Ответ: " + task.answer), mathText("p", task.solution));
     keyItem.append(explanation);
     solutions.append(keyItem);
   });
