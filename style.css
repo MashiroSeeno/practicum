@@ -36,3 +36,6 @@ summary{font-weight:650}aside button{display:block;width:100%;text-align:left;fo
 @media(max-width:450px){.top{flex-wrap:wrap}nav{width:100%;flex-wrap:wrap}}
 .exam-source{font-size:14px}.exam-source a{color:var(--green)}
 #topics details details{margin-left:10px}
+.theory{background:#edf5ee;border-left:3px solid var(--green);border-radius:8px;padding:14px 16px;margin:14px 0 18px}
+.theory h3{margin:0 0 6px;font-size:17px}
+.theory p{margin:0;max-width:66ch}

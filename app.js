@@ -437,6 +437,14 @@ function showTopic(block, topic, record) {
   );
   if (record?.description) detail.append(element("p", record.description));
   if (record?.level) detail.append(element("p", "Уровень школьной программы по кодификатору: " + record.level, "muted"));
+  if (program.value === "По классам") {
+    const note = schoolTheory[subject.value]?.[grade.value]?.[block];
+    if (note) {
+      const theory = element("section", "", "theory");
+      theory.append(element("h3", "Краткая теория раздела"), element("p", note));
+      detail.append(theory);
+    }
+  }
   const { types, sectionPractice } = practiceForTopic(block, topic, record);
   detail.append(element("h3", sectionPractice ? "Задачи по разделу" : "Задачи с решениями"));
   if (sectionPractice) {
